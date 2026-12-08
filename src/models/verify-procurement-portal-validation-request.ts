@@ -1,0 +1,31 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+
+export type VerifyProcurementPortalValidationRequest = {
+  /** The Amazon Resource Name (ARN) of the procurement portal preference to validate. */
+  procurementPortalPreferenceArn: string;
+  /**
+   * The validation code received from the procurement portal in response to a previous
+   * SendProcurementPortalValidation request.
+   */
+  code: string;
+  /** A unique, case-sensitive identifier that you provide to ensure idempotency of the request. */
+  clientToken?: string;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const verifyProcurementPortalValidationRequestSchema: Schema<VerifyProcurementPortalValidationRequest> =
+  s.object<VerifyProcurementPortalValidationRequest>(
+    {
+      procurementPortalPreferenceArn: s.string(),
+      code: s.string(),
+      clientToken: s.optional(s.string()),
+      _keysMap: {
+        procurementPortalPreferenceArn: "ProcurementPortalPreferenceArn",
+        code: "Code",
+        clientToken: "ClientToken",
+      },
+    },
+    { additionalProperties: s.json() },
+  );
